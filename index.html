@@ -1,1401 +1,322 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Rinor Hasani — Senior Cloud & DevOps Engineer</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rinor Hasani · Senior Cloud &amp; DevOps Engineer</title>
+<meta name="description" content="Rinor Hasani, Senior Cloud & DevOps Engineer based in Gjilan, Kosovo. Azure, AWS, Kubernetes, Terraform and CI/CD.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Rinor Hasani · Senior Cloud & DevOps Engineer">
+<meta property="og:description" content="Azure, AWS, Kubernetes, Terraform and CI/CD. Based in Gjilan, Kosovo, open to remote roles.">
+<meta property="og:url" content="https://rinorhasani.github.io/portfolio/">
+<meta property="og:image" content="https://rinorhasani.github.io/portfolio/photo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b3838'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'%3ERH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #0a0a0b;
-  --surface: #111114;
-  --surface-2: #16171c;
-  --border: #1f2026;
-  --border-bright: #2c2d34;
-  --text: #ededeb;
-  --text-dim: #b8b6b1;
-  --muted: #71717a;
-  --accent: #c3ff3a;
-  --accent-ink: #0a0a0b;
-  --serif: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
-  --maxw: 1240px;
-  --pad: 56px;
-}
+  :root {
+    --ink: #222b2b;
+    --text: #3e4646;
+    --muted: #6b7474;
+    --line: #dfe3e2;
+    --bg: #fbfbfa;
+    --slate: #2b3838;
+    --link: #1f5e5e;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.6;
-  letter-spacing: -0.005em;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "ss01", "cv01", "ss03";
-}
+  .bar { height: 6px; background: var(--slate); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 56px 28px 40px; }
 
-::selection { background: var(--accent); color: var(--accent-ink); }
+  /* header */
+  header.intro { display: flex; gap: 32px; align-items: center; }
+  .photo { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; flex: none; }
+  h1 {
+    font-family: Montserrat, sans-serif; font-weight: 500; color: var(--ink);
+    font-size: 38px; line-height: 1.15; letter-spacing: 0.01em; margin: 0;
+  }
+  .role { font-size: 18px; color: var(--slate); margin: 4px 0 10px; }
+  .meta { color: var(--muted); font-size: 15px; margin: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; font-size: 15px; }
+  .btn {
+    display: inline-block; padding: 7px 16px; border-radius: 6px;
+    background: var(--slate); color: #fff; font-weight: 600; font-size: 14px;
+  }
+  .btn:hover { background: #1d2828; text-decoration: none; }
+  .links .btn { margin-top: -7px; }
 
-a { color: inherit; text-decoration: none; }
+  /* sections */
+  section { margin-top: 56px; }
+  h2 {
+    font-family: Montserrat, sans-serif; font-weight: 500; color: var(--ink);
+    font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase;
+    margin: 0 0 22px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+  }
+  p { margin: 0 0 14px; }
 
-.mono { font-family: var(--mono); font-feature-settings: "zero", "ss01"; }
-.serif { font-family: var(--serif); font-weight: 500; }
-.dim { color: var(--text-dim); }
-.muted { color: var(--muted); }
-.accent { color: var(--accent); }
-.tab { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  /* experience */
+  .job { display: grid; grid-template-columns: 170px 1fr; gap: 0 28px; padding: 6px 0 26px; }
+  .job + .job { border-top: 1px solid var(--line); padding-top: 26px; }
+  .when { color: var(--muted); font-size: 14px; line-height: 1.5; padding-top: 3px; }
+  .when span { display: block; }
+  h3 {
+    font-family: Montserrat, sans-serif; font-weight: 500; color: var(--ink);
+    font-size: 18px; line-height: 1.35; margin: 0;
+  }
+  .company { color: var(--slate); font-weight: 600; font-size: 15px; margin: 2px 0 10px; }
+  .company a { color: inherit; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin: 0 0 5px; }
+  li::marker { color: #9aa3a3; }
 
-.shell { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
+  /* clients */
+  .clients { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .client { border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; background: #fff; }
+  .client h3 { font-size: 17px; }
+  .client .sub { color: var(--muted); font-size: 13.5px; margin: 2px 0 8px; }
+  .client p { font-size: 15px; margin: 0; }
 
-/* ─── Top bar ────────────────────────────────────── */
-.topbar {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(10,10,11,0.78);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
-  border-bottom: 1px solid var(--border);
-}
-.topbar-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 14px var(--pad);
-  max-width: var(--maxw); margin: 0 auto;
-}
-.brand { font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em; display: flex; gap: 10px; align-items: center; }
-.brand .glyph {
-  width: 18px; height: 18px; border: 1px solid var(--border-bright);
-  display: grid; place-items: center; border-radius: 4px;
-  background: var(--surface);
-  font-size: 10px; color: var(--accent);
-}
-.brand b { font-weight: 600; }
-.brand .sep { color: var(--muted); }
+  /* skills, certs */
+  dl.skills { display: grid; grid-template-columns: 170px 1fr; gap: 10px 28px; margin: 0; }
+  dl.skills dt { font-weight: 600; color: var(--ink); font-size: 15px; }
+  dl.skills dd { margin: 0; font-size: 15px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  .plain { list-style: none; padding: 0; }
+  .plain li { margin-bottom: 12px; }
+  .plain .sub { display: block; color: var(--muted); font-size: 14px; }
 
-.navlinks { display: flex; gap: 4px; }
-.navlinks a {
-  font-family: var(--mono); font-size: 11px;
-  padding: 6px 10px; border-radius: 6px; color: var(--text-dim);
-  letter-spacing: 0.04em;
-  transition: color 120ms, background 120ms;
-}
-.navlinks a:hover { color: var(--text); background: var(--surface); }
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px;
+           display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  footer .links { margin: 0; font-size: 14px; }
 
-.status-pill {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 12px;
-  border: 1px solid var(--border-bright);
-  border-radius: 999px;
-  background: var(--surface);
-  font-family: var(--mono); font-size: 11px;
-  color: var(--text-dim);
-}
-.status-dot {
-  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 18%, transparent),
-              0 0 12px color-mix(in oklab, var(--accent) 70%, transparent);
-  animation: pulse 2.4s ease-in-out infinite;
-}
-@keyframes pulse { 50% { opacity: .55; } }
+  @media (max-width: 720px) {
+    .wrap { padding: 36px 20px 32px; }
+    header.intro { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .photo { width: 104px; height: 104px; }
+    h1 { font-size: 30px; }
+    .job { grid-template-columns: 1fr; }
+    .when { display: flex; gap: 14px; padding: 0 0 4px; }
+    .clients, .two { grid-template-columns: 1fr; }
+    dl.skills { grid-template-columns: 1fr; gap: 2px; }
+    dl.skills dd { margin-bottom: 12px; }
+  }
 
-/* ─── Section frame ──────────────────────────────── */
-.section { padding: 96px 0; border-bottom: 1px solid var(--border); position: relative; }
-.section:last-of-type { border-bottom: none; }
-
-.section-head {
-  display: grid; grid-template-columns: 180px 1fr; gap: 48px;
-  margin-bottom: 48px;
-  align-items: baseline;
-}
-.section-head .label {
-  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--muted);
-  display: flex; align-items: center; gap: 10px;
-}
-.section-head .label::before {
-  content: ""; display: inline-block; width: 6px; height: 6px;
-  background: var(--accent); border-radius: 50%;
-}
-.section-head h2 {
-  font-family: var(--serif); font-weight: 500;
-  font-size: 42px; line-height: 1.1; letter-spacing: -0.025em;
-  margin: 0; color: var(--text);
-  text-wrap: pretty;
-  font-variation-settings: "opsz" 72;
-}
-.section-head h2 em { font-style: normal; color: var(--accent); font-weight: 500; }
-
-/* ─── Hero ───────────────────────────────────────── */
-.hero { padding: 88px 0 64px; position: relative; overflow: hidden; }
-.hero-grid {
-  display: grid; grid-template-columns: 1fr; gap: 32px;
-  position: relative; z-index: 2;
-}
-
-/* 3D globe canvas, lives behind hero content */
-.hero-globe {
-  position: absolute;
-  top: -120px; right: -180px;
-  width: 760px; height: 760px;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.85;
-  -webkit-mask-image: radial-gradient(circle at center, #000 45%, transparent 72%);
-          mask-image: radial-gradient(circle at center, #000 45%, transparent 72%);
-}
-@media (max-width: 1100px) {
-  .hero-globe { width: 560px; height: 560px; top: -60px; right: -180px; opacity: 0.55; }
-}
-@media (max-width: 700px) {
-  .hero-globe { width: 420px; height: 420px; top: -40px; right: -140px; opacity: 0.4; }
-}
-
-.hero h1 {
-  font-family: var(--serif); font-weight: 600;
-  font-size: clamp(72px, 13vw, 188px);
-  line-height: 0.92; letter-spacing: -0.055em;
-  margin: 12px 0 0;
-  color: var(--text);
-  font-variation-settings: "opsz" 96;
-}
-.hero h1 .last { display: block; color: var(--accent); font-weight: 500; }
-.hero h1 .last::after {
-  content: "."; color: var(--text);
-}
-
-.hero-meta {
-  display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px;
-  margin-top: 40px; padding-top: 36px;
-  border-top: 1px solid var(--border);
-}
-.hero-role {
-  font-family: var(--sans); font-size: 21px; font-weight: 400; line-height: 1.45;
-  letter-spacing: -0.011em;
-  color: var(--text); max-width: 560px;
-}
-.hero-role .accent { font-weight: 500; }
-.hero-where {
-  font-family: var(--mono); font-size: 12px; color: var(--text-dim);
-  display: flex; flex-direction: column; gap: 10px;
-}
-.hero-where .row { display: flex; gap: 14px; }
-.hero-where .row .k { color: var(--muted); width: 64px; flex-shrink: 0; }
-
-/* Hero stat strip */
-.hero-stats {
-  margin-top: 56px;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.hero-stats .stat {
-  padding: 24px 24px 22px;
-  border-right: 1px solid var(--border);
-  display: flex; flex-direction: column; gap: 6px;
-}
-.hero-stats .stat:last-child { border-right: none; }
-.hero-stats .num {
-  font-family: var(--serif); font-weight: 600;
-  font-size: 54px; line-height: 1;
-  letter-spacing: -0.035em; color: var(--text);
-  font-variation-settings: "opsz" 72;
-}
-.hero-stats .num .unit { font-family: var(--mono); font-size: 14px; color: var(--muted); margin-left: 6px; vertical-align: super; }
-.hero-stats .lbl { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
-
-/* ─── About ──────────────────────────────────────── */
-.about-body {
-  display: grid; grid-template-columns: 180px 1fr; gap: 48px;
-}
-.about-body .label {
-  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--muted);
-}
-.about-body p {
-  font-family: var(--sans); font-weight: 400;
-  font-size: 24px; line-height: 1.4; letter-spacing: -0.018em;
-  margin: 0; color: var(--text); max-width: 880px;
-  text-wrap: pretty;
-}
-.about-body p mark {
-  background: transparent; color: var(--accent); font-weight: 500;
-}
-.about-body p .sans { font-family: var(--sans); font-size: 22px; }
-
-.about-sig {
-  margin-top: 40px;
-  display: grid; grid-template-columns: 180px 1fr; gap: 48px;
-}
-.about-sig .label {
-  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--muted);
-}
-.about-sig .traits {
-  display: flex; flex-wrap: wrap; gap: 8px;
-}
-.about-sig .trait {
-  font-family: var(--mono); font-size: 12px;
-  padding: 6px 12px;
-  border: 1px solid var(--border-bright); border-radius: 999px;
-  background: var(--surface);
-  color: var(--text-dim);
-}
-
-/* ─── Stack ──────────────────────────────────────── */
-.stack-grid {
-  display: grid; grid-template-columns: 180px 1fr; gap: 48px;
-}
-.stack-grid > .label {
-  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--muted);
-}
-.stack-cats {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 0;
-  border-top: 1px solid var(--border);
-}
-.stack-cat {
-  padding: 28px 0;
-  border-bottom: 1px solid var(--border);
-  display: grid; grid-template-columns: 140px 1fr; gap: 28px;
-  align-items: start;
-}
-.stack-cat:nth-child(odd) { padding-right: 32px; border-right: 1px solid var(--border); }
-.stack-cat:nth-child(even) { padding-left: 32px; }
-.stack-cat .ttl {
-  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--text-dim);
-  display: flex; align-items: center; gap: 8px;
-}
-.stack-cat .ttl::before {
-  content: ""; width: 5px; height: 5px; background: var(--accent); border-radius: 1px;
-  transform: rotate(45deg);
-}
-.stack-cat .items {
-  display: flex; flex-wrap: wrap; gap: 6px 10px;
-  font-family: var(--sans); font-size: 15px; line-height: 1.4;
-  color: var(--text);
-}
-.stack-cat .items span { white-space: nowrap; }
-.stack-cat .items span + span::before {
-  content: "·"; color: var(--muted); margin-right: 10px;
-}
-
-/* ─── Experience ─────────────────────────────────── */
-.exp-list { border-top: 1px solid var(--border); }
-.exp-item {
-  display: grid; grid-template-columns: 180px 1fr 1fr 40px; gap: 32px;
-  padding: 36px 0;
-  border-bottom: 1px solid var(--border);
-  align-items: start;
-  cursor: default;
-  transition: background 200ms;
-}
-.exp-item:hover { background: linear-gradient(180deg, rgba(195,255,58,0.02), transparent); }
-.exp-when {
-  font-family: var(--mono); font-size: 12px; color: var(--muted);
-  letter-spacing: 0.02em;
-  display: flex; flex-direction: column; gap: 4px;
-}
-.exp-when .now { color: var(--accent); }
-.exp-role {
-  font-family: var(--serif); font-weight: 500;
-  font-size: 26px; line-height: 1.2; letter-spacing: -0.025em;
-  color: var(--text);
-  font-variation-settings: "opsz" 48;
-}
-.exp-role .level { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; display: block; margin-bottom: 4px; }
-.exp-co {
-  font-family: var(--sans); font-size: 15px;
-  display: flex; flex-direction: column; gap: 4px;
-  padding-top: 6px;
-}
-.exp-co .name { color: var(--text); font-weight: 500; }
-.exp-co .loc { color: var(--muted); font-family: var(--mono); font-size: 12px; }
-.exp-arrow {
-  font-family: var(--mono); font-size: 18px; color: var(--muted);
-  padding-top: 6px; text-align: right;
-  transition: color 160ms, transform 160ms;
-}
-.exp-item:hover .exp-arrow { color: var(--accent); transform: translateX(4px); }
-
-.exp-details {
-  grid-column: 2 / span 3;
-  margin-top: 14px;
-  display: none;
-  border-left: 1px solid var(--border);
-  padding-left: 24px;
-}
-.exp-item.open .exp-details { display: block; }
-.exp-details ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.exp-details li {
-  font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--text-dim);
-  padding-left: 18px; position: relative;
-}
-.exp-details li::before {
-  content: ""; position: absolute; left: 0; top: 9px;
-  width: 6px; height: 1px; background: var(--accent);
-}
-
-.exp-toggle {
-  appearance: none; background: transparent; border: none; cursor: pointer;
-  font-family: var(--mono); font-size: 11px; color: var(--text-dim);
-  letter-spacing: 0.06em; text-transform: uppercase;
-  padding: 4px 0; margin-top: 8px;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.exp-toggle:hover { color: var(--accent); }
-.exp-toggle .ind { display: inline-block; width: 10px; }
-.exp-item.open .exp-toggle .ind::before { content: "−"; }
-.exp-item:not(.open) .exp-toggle .ind::before { content: "+"; }
-
-/* ─── Clients ─────────────────────────────────── */
-.clients-grid {
-  display: grid; grid-template-columns: 180px 1fr; gap: 48px;
-}
-.clients-grid > .label {
-  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--muted);
-}
-.client-cards {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-}
-.client-card {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  border-radius: 14px;
-  padding: 28px 28px 24px;
-  display: flex; flex-direction: column; gap: 18px;
-  position: relative; overflow: hidden;
-  transition: border-color 200ms, transform 240ms, background 240ms;
-}
-.client-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  background: var(--surface-2);
-}
-.client-card .top {
-  display: flex; align-items: center; justify-content: space-between;
-  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--muted);
-}
-.client-card .dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 14%, transparent);
-}
-.client-card h3 {
-  font-family: var(--serif); font-weight: 500;
-  font-size: 30px; line-height: 1.1; letter-spacing: -0.03em;
-  margin: 0; color: var(--text);
-  font-variation-settings: "opsz" 72;
-}
-.client-card .sector {
-  font-family: var(--mono); font-size: 11px; color: var(--text-dim);
-  letter-spacing: 0.04em;
-  margin-top: -10px;
-}
-.client-card .sep {
-  height: 1px; background: var(--border); margin: 2px 0;
-}
-.client-card .desc {
-  font-family: var(--sans); font-size: 14.5px; line-height: 1.55;
-  color: var(--text-dim); margin: 0;
-  text-wrap: pretty;
-}
-.client-card .stack {
-  display: flex; flex-wrap: wrap; gap: 6px;
-  margin-top: auto;
-}
-.client-card .chip {
-  font-family: var(--mono); font-size: 11px;
-  padding: 4px 9px;
-  border: 1px solid var(--border-bright); border-radius: 999px;
-  background: var(--bg);
-  color: var(--text-dim);
-}
-.client-card .footer {
-  display: flex; align-items: center; justify-content: space-between;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  font-family: var(--mono); font-size: 11px; color: var(--muted);
-  letter-spacing: 0.04em;
-}
-.client-card .footer .via { color: var(--text-dim); }
-.client-card .footer .arrow {
-  color: var(--muted); transition: color 160ms, transform 160ms;
-}
-.client-card:hover .footer .arrow { color: var(--accent); transform: translateX(3px); }
-
-@media (max-width: 1100px) {
-  .client-cards { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 720px) {
-  .clients-grid { grid-template-columns: 1fr; gap: 20px; }
-  .client-cards { grid-template-columns: 1fr; }
-}
-
-/* ─── Certifications ─────────────────────────────── */
-.cert-grid {
-  display: grid; grid-template-columns: 180px 1fr; gap: 48px;
-}
-.cert-grid > .label {
-  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--muted);
-}
-.cert-cards {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-}
-.cert-card {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  border-radius: 12px;
-  padding: 28px;
-  display: flex; flex-direction: column; gap: 20px;
-  position: relative; overflow: hidden;
-  transition: border-color 200ms, transform 200ms;
-}
-.cert-card:hover { border-color: var(--accent); }
-.cert-card .badge {
-  width: 56px; height: 56px;
-  border: 1px solid var(--border-bright); border-radius: 12px;
-  display: grid; place-items: center;
-  background: var(--surface-2);
-  font-family: var(--mono); font-size: 11px; color: var(--accent);
-}
-.cert-card h3 {
-  font-family: var(--serif); font-weight: 500;
-  font-size: 24px; line-height: 1.25; margin: 0;
-  color: var(--text);
-  letter-spacing: -0.025em;
-  font-variation-settings: "opsz" 48;
-}
-.cert-card .meta {
-  display: flex; gap: 16px; margin-top: auto;
-  font-family: var(--mono); font-size: 11px; color: var(--muted);
-  text-transform: uppercase; letter-spacing: 0.06em;
-}
-.cert-card .meta .v { color: var(--text-dim); }
-.cert-card .corner {
-  position: absolute; top: 14px; right: 14px;
-  font-family: var(--mono); font-size: 10px; color: var(--muted);
-  letter-spacing: 0.08em;
-}
-
-.edu-row {
-  margin-top: 16px;
-  display: flex; align-items: baseline; gap: 16px;
-  padding: 20px 0 0;
-  border-top: 1px solid var(--border);
-  font-family: var(--mono); font-size: 12px; color: var(--muted);
-}
-.edu-row .lbl { color: var(--muted); }
-.edu-row .deg { color: var(--text); font-family: var(--sans); font-size: 15px; }
-.edu-row .yr { margin-left: auto; }
-
-/* ─── Contact ────────────────────────────────────── */
-.contact-wrap { padding: 120px 0 80px; position: relative; }
-.contact-head {
-  font-family: var(--serif); font-weight: 600;
-  font-size: clamp(48px, 7vw, 92px); line-height: 1.02; letter-spacing: -0.045em;
-  color: var(--text); margin: 0 0 56px;
-  max-width: 920px;
-  font-variation-settings: "opsz" 96;
-}
-.contact-head em { color: var(--accent); font-style: normal; font-weight: 500; }
-.contact-head .arrow { display: inline-block; transform: translateY(-6px); margin-left: 12px; }
-
-.contact-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.contact-cell {
-  padding: 24px 24px 22px;
-  border-right: 1px solid var(--border);
-  display: flex; flex-direction: column; gap: 8px;
-}
-.contact-cell:last-child { border-right: none; }
-.contact-cell .k {
-  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--muted);
-}
-.contact-cell .v {
-  font-family: var(--sans); font-size: 18px; color: var(--text);
-}
-.contact-cell .v a:hover { color: var(--accent); }
-
-.foot {
-  margin-top: 64px;
-  display: flex; align-items: center; justify-content: space-between;
-  font-family: var(--mono); font-size: 11px; color: var(--muted);
-  letter-spacing: 0.06em;
-}
-.foot .marquee { display: flex; gap: 24px; }
-.foot .marquee span::before { content: "◇"; margin-right: 8px; color: var(--accent); opacity: .8; }
-
-/* ─── ASCII / decorative ─────────────────────────── */
-.decor-grid {
-  position: absolute; inset: 0; pointer-events: none; opacity: 0.4;
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px);
-  background-size: 80px 100%;
-  -webkit-mask-image: linear-gradient(180deg, transparent, black 30%, black 70%, transparent);
-          mask-image: linear-gradient(180deg, transparent, black 30%, black 70%, transparent);
-}
-
-/* ─── Responsive ─────────────────────────────────── */
-@media (max-width: 900px) {
-  :root { --pad: 24px; }
-  .section { padding: 64px 0; }
-  .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
-  .section-head h2 { font-size: 32px; }
-  .about-body, .about-sig, .stack-grid, .cert-grid { grid-template-columns: 1fr; gap: 20px; }
-  .about-body p { font-size: 22px; }
-  .stack-cats { grid-template-columns: 1fr; }
-  .stack-cat { grid-template-columns: 1fr; gap: 12px; padding: 20px 0 !important; border-right: none !important; padding-left: 0 !important; padding-right: 0 !important; }
-  .hero-stats { grid-template-columns: 1fr 1fr; }
-  .hero-stats .stat:nth-child(2) { border-right: none; }
-  .hero-meta { grid-template-columns: 1fr; gap: 24px; }
-  .exp-item { grid-template-columns: 1fr; gap: 8px; }
-  .exp-arrow { display: none; }
-  .exp-details { grid-column: 1; padding-left: 16px; }
-  .contact-grid { grid-template-columns: 1fr; }
-  .contact-cell { border-right: none; border-bottom: 1px solid var(--border); }
-  .contact-cell:last-child { border-bottom: none; }
-  .cert-cards { grid-template-columns: 1fr; }
-  .navlinks { display: none; }
-}
+  @media print {
+    .bar, .btn { display: none; }
+    body { background: #fff; }
+  }
 </style>
 </head>
-
 <body>
+<div class="bar"></div>
+<main class="wrap">
 
-<!-- ─── TOP BAR ─── -->
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <span class="glyph">◇</span>
-      <b>Rinor Hasani</b>
-      <span class="sep">/</span>
-      <span class="muted">Senior Cloud &amp; DevOps</span>
-    </div>
-    <nav class="navlinks">
-      <a href="#about">About</a>
-      <a href="#stack">Stack</a>
-      <a href="#work">Work</a>
-      <a href="#clients">Clients</a>
-      <a href="#certs">Credentials</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="status-pill">
-      <span class="status-dot"></span>
-      <span>Available for senior roles · 2026</span>
-    </div>
-  </div>
-</header>
-
-<!-- ─── HERO ─── -->
-<section class="hero shell" data-screen-label="01 Hero">
-  <div class="decor-grid"></div>
-  <canvas id="hero-globe" class="hero-globe" aria-hidden="true"></canvas>
-  <div class="hero-grid">
-    <h1>
-      <span>Rinor</span>
-      <span class="last">Hasani</span>
-    </h1>
-    <div class="hero-meta">
-      <div class="hero-role">
-        Senior Cloud &amp; DevOps Engineer specializing in
-        <span class="accent">multi-cloud infrastructure</span>, Kubernetes at scale, and
-        production-grade CI/CD for engineering and ML platforms.
-      </div>
-      <div class="hero-where">
-        <div class="row"><span class="k">LOC</span><span>Gjilan, Kosovo · GMT+1</span></div>
-        <div class="row"><span class="k">FOCUS</span><span>AWS · Azure · GCP · K8s · Terraform</span></div>
-        <div class="row"><span class="k">MODE</span><span>Remote &amp; hybrid · EU / NA hours</span></div>
-        <div class="row"><span class="k">CERT</span><span>HashiCorp · Microsoft Azure</span></div>
-      </div>
-    </div>
-
-    <div class="hero-stats">
-      <div class="stat">
-        <span class="num">8<span class="unit">+ yrs</span></span>
-        <span class="lbl">In production infra</span>
-      </div>
-      <div class="stat">
-        <span class="num">4<span class="unit">clouds</span></span>
-        <span class="lbl">AWS · Azure · GCP · DO</span>
-      </div>
-      <div class="stat">
-        <span class="num">6<span class="unit">roles</span></span>
-        <span class="lbl">Across EU teams</span>
-      </div>
-      <div class="stat">
-        <span class="num">2<span class="unit">certs</span></span>
-        <span class="lbl">Terraform · AZ-104</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── ABOUT ─── -->
-<section id="about" class="section shell" data-screen-label="02 About">
-  <div class="section-head">
-    <div class="label">Profile</div>
-    <h2>Eight years standing up <em>reliable, observable, automated</em> systems for product and ML teams.</h2>
-  </div>
-  <div class="about-body">
-    <div class="label">Summary</div>
-    <p>
-      I design, automate, and operate production infrastructure across
-      <mark>AWS, Azure, GCP, and DigitalOcean</mark>. My work standardizes
-      Infrastructure-as-Code with Terraform, builds reliable CI/CD on
-      <mark>Concourse, GitLab, GitHub Actions, and Azure Pipelines</mark>, and
-      runs Kubernetes at scale — including AI/ML workloads on Kubeflow with
-      GPU-backed AKS. I&rsquo;m a steady partner to engineering teams on
-      developer experience, observability, and security.
-    </p>
-  </div>
-  <div class="about-sig">
-    <div class="label">Strengths</div>
-    <div class="traits">
-      <span class="trait">Cross-team collaboration</span>
-      <span class="trait">Clear technical writing</span>
-      <span class="trait">Calm in incidents</span>
-      <span class="trait">Mentorship</span>
-      <span class="trait">Roadmap discipline</span>
-      <span class="trait">Cost &amp; perf tradeoffs</span>
-    </div>
-  </div>
-</section>
-
-<!-- ─── STACK ─── -->
-<section id="stack" class="section shell" data-screen-label="03 Stack">
-  <div class="section-head">
-    <div class="label">Toolkit</div>
-    <h2>The stack I reach for, <em>by the layer it serves.</em></h2>
-  </div>
-  <div class="stack-grid">
-    <div class="label">Categories</div>
-    <div class="stack-cats">
-      <div class="stack-cat">
-        <div class="ttl">Cloud</div>
-        <div class="items">
-          <span>AWS</span><span>Microsoft Azure</span><span>Google Cloud</span><span>DigitalOcean</span>
-        </div>
-      </div>
-      <div class="stack-cat">
-        <div class="ttl">Infrastructure-as-Code</div>
-        <div class="items">
-          <span>Terraform</span><span>Bicep</span><span>ARM</span><span>Ansible</span><span>CloudFormation</span>
-        </div>
-      </div>
-      <div class="stack-cat">
-        <div class="ttl">Containers &amp; K8s</div>
-        <div class="items">
-          <span>Docker</span><span>Kubernetes</span><span>Helm</span><span>AKS</span><span>Amazon ECS</span><span>NVIDIA GPU Operator</span>
-        </div>
-      </div>
-      <div class="stack-cat">
-        <div class="ttl">CI / CD</div>
-        <div class="items">
-          <span>Concourse</span><span>GitLab CI/CD</span><span>GitHub Actions</span><span>Azure Pipelines</span><span>CircleCI</span>
-        </div>
-      </div>
-      <div class="stack-cat">
-        <div class="ttl">Observability</div>
-        <div class="items">
-          <span>Prometheus</span><span>Grafana</span><span>Elastic Stack</span><span>Sensu</span><span>Azure Monitor</span><span>GCP Ops Suite</span>
-        </div>
-      </div>
-      <div class="stack-cat">
-        <div class="ttl">Security &amp; Quality</div>
-        <div class="items">
-          <span>HashiCorp Vault</span><span>SonarQube</span><span>IAM</span><span>Secrets mgmt</span><span>Vuln remediation</span>
-        </div>
-      </div>
-      <div class="stack-cat">
-        <div class="ttl">GitOps &amp; ML platforms</div>
-        <div class="items">
-          <span>Flux</span><span>Kubeflow Pipelines</span><span>Katib</span><span>Notebooks</span><span>MLOps</span>
-        </div>
-      </div>
-      <div class="stack-cat">
-        <div class="ttl">Data &amp; scripting</div>
-        <div class="items">
-          <span>PostgreSQL</span><span>MySQL</span><span>Amazon RDS</span><span>Bash</span><span>PowerShell</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── EXPERIENCE ─── -->
-<section id="work" class="section shell" data-screen-label="04 Work">
-  <div class="section-head">
-    <div class="label">Experience</div>
-    <h2>Six teams, one through-line: <em>build it once, automate the rest.</em></h2>
-  </div>
-
-  <div class="exp-list">
-
-    <!-- 1 ISA Consulting -->
-    <article class="exp-item open">
-      <div class="exp-when">
-        <span class="now">Aug 2025 → Now</span>
-        <span>Prishtina, KS</span>
-      </div>
-      <div class="exp-role">
-        <span class="level">Senior</span>
-        Cloud &amp; DevOps Engineer
-      </div>
-      <div class="exp-co">
-        <span class="name">ISA Consulting Group</span>
-        <span class="loc">isaconsulting.com</span>
-        <button class="exp-toggle" data-toggle><span class="ind"></span> Details</button>
-      </div>
-      <div class="exp-arrow">↗</div>
-      <div class="exp-details">
-        <ul>
-          <li>Own end-to-end delivery automation by designing and operating <b>Concourse CI</b> pipelines covering build, test, security scanning, and deployment to AWS.</li>
-          <li>Provision and standardize AWS environments with <b>Terraform</b> — networking, IAM, compute, storage, observability.</li>
-          <li>Raise pipeline reliability and throughput via artifact management, caching, intelligent concurrency controls, and proactive failure alerting.</li>
-          <li>Lead incident response and operational excellence: on-call rotations, postmortems, automation of repetitive tasks, resilience engineering.</li>
-          <li>Partner with cross-functional engineering teams to diagnose and resolve infrastructure, deployment, and performance issues.</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- 2 CloudAstro -->
-    <article class="exp-item">
-      <div class="exp-when">
-        <span>Sep 2022 → Aug 2025</span>
-        <span>Prishtina, KS</span>
-      </div>
-      <div class="exp-role">
-        <span class="level">Senior</span>
-        Cloud &amp; DevOps Engineer
-      </div>
-      <div class="exp-co">
-        <span class="name">CloudAstro</span>
-        <span class="loc">3 years</span>
-        <button class="exp-toggle" data-toggle><span class="ind"></span> Details</button>
-      </div>
-      <div class="exp-arrow">↗</div>
-      <div class="exp-details">
-        <ul>
-          <li>Architected and maintained <b>multi-cloud infrastructure</b> across AWS, Azure, and GCP using Terraform with version-controlled change management in GitLab.</li>
-          <li>Operated containerized workloads on Kubernetes with Helm-packaged releases; tuned for scalability, reliability, and cost.</li>
-          <li>Designed and continuously optimized GitLab CI/CD pipelines, automating build, test, and release for multiple application teams.</li>
-          <li>Built and maintained <b>Sensu</b> monitoring and alerting; authored custom checks and plugins with developers for service health visibility.</li>
-          <li>Embedded security best practices into infrastructure and CI/CD; supported audits and remediated vulnerabilities.</li>
-          <li>Wrote infrastructure documentation, runbooks, and architectural standards to accelerate onboarding and reduce knowledge silos.</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- 3 Prime Holding -->
-    <article class="exp-item">
-      <div class="exp-when">
-        <span>Jul 2024 → Apr 2025</span>
-        <span>Prishtina, KS</span>
-      </div>
-      <div class="exp-role">
-        Cloud &amp; DevOps Engineer
-      </div>
-      <div class="exp-co">
-        <span class="name">Prime Holding</span>
-        <span class="loc">Part of Wiser</span>
-        <button class="exp-toggle" data-toggle><span class="ind"></span> Details</button>
-      </div>
-      <div class="exp-arrow">↗</div>
-      <div class="exp-details">
-        <ul>
-          <li>Provisioned <b>Azure</b> infrastructure as code with Terraform — virtual networks, compute, storage, AKS clusters, and <b>GPU node pools</b> for AI workloads.</li>
-          <li>Deployed and operated <b>Kubeflow</b> — Pipelines, Jupyter notebooks, Katib hyperparameter tuning, training components.</li>
-          <li>Integrated <b>NVIDIA GPU Operator</b> with AKS to optimize GPU scheduling, driver lifecycle, and utilization for model-training jobs.</li>
-          <li>Designed scalable PostgreSQL backends for ML metadata tracking, feature storage, and application services.</li>
-          <li>Automated end-to-end model training, evaluation, and deployment workflows using Kubeflow Pipelines + GitLab CI/CD.</li>
-          <li>Instrumented systems with Azure Monitor, Prometheus, and Grafana, including GPU-level metrics for cost &amp; performance.</li>
-          <li>Delivered internal training on Terraform, Kubeflow orchestration, and cloud-native AI infrastructure.</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- 4 Systemorph -->
-    <article class="exp-item">
-      <div class="exp-when">
-        <span>Sep 2021 → Sep 2022</span>
-        <span>Zürich, CH · Remote</span>
-      </div>
-      <div class="exp-role">
-        Cloud &amp; DevOps Engineer
-      </div>
-      <div class="exp-co">
-        <span class="name">Systemorph</span>
-        <span class="loc">Switzerland</span>
-        <button class="exp-toggle" data-toggle><span class="ind"></span> Details</button>
-      </div>
-      <div class="exp-arrow">↗</div>
-      <div class="exp-details">
-        <ul>
-          <li>Designed and managed Azure infrastructure — VNets, storage, VMs, Azure AD — using <b>Bicep</b> for IaC deployments.</li>
-          <li>Deployed and operated Kubernetes clusters on AKS — Helm chart packaging, lifecycle management, upgrades.</li>
-          <li>Authored IaC templates with ARM, Terraform, and Ansible to standardize environment provisioning across teams.</li>
-          <li>Stood up the <b>Elastic Stack</b> for centralized logging, monitoring, and analytics across services.</li>
-          <li>Implemented security controls across cloud, container, and CI/CD layers.</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- 5 UCXTECH -->
-    <article class="exp-item">
-      <div class="exp-when">
-        <span>Jan 2020 → Aug 2021</span>
-        <span>Prishtina, KS</span>
-      </div>
-      <div class="exp-role">
-        DevOps Engineer
-      </div>
-      <div class="exp-co">
-        <span class="name">UCXTECH</span>
-        <span class="loc">Kosovo</span>
-        <button class="exp-toggle" data-toggle><span class="ind"></span> Details</button>
-      </div>
-      <div class="exp-arrow">↗</div>
-      <div class="exp-details">
-        <ul>
-          <li>Designed and managed scalable, secure cloud infrastructure on <b>Google Cloud Platform</b>.</li>
-          <li>Operated Kubernetes-based microservices environments and managed Helm chart configurations.</li>
-          <li>Maintained build and release platforms with Terraform; advanced CI/CD reliability and release management integration.</li>
-          <li>Tuned performance and reliability using Google Cloud Operations Suite.</li>
-          <li>Recommended process improvements that strengthened system scalability and reliability.</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- 6 Vision Agency -->
-    <article class="exp-item">
-      <div class="exp-when">
-        <span>Jan 2017 → Jan 2020</span>
-        <span>Prishtina, KS</span>
-      </div>
-      <div class="exp-role">
-        DevOps Engineer
-      </div>
-      <div class="exp-co">
-        <span class="name">Vision Agency</span>
-        <span class="loc">3 years</span>
-        <button class="exp-toggle" data-toggle><span class="ind"></span> Details</button>
-      </div>
-      <div class="exp-arrow">↗</div>
-      <div class="exp-details">
-        <ul>
-          <li>Built and maintained <b>AWS</b> cloud infrastructure including EC2, S3, RDS, VPCs, and IAM roles.</li>
-          <li>Developed Docker images and Dockerfiles for consistent application packaging.</li>
-          <li>Deployed containerized applications to production using Kubernetes and Amazon ECS.</li>
-          <li>Configured GitLab CI/CD pipelines for automated testing, building, and deployment.</li>
-          <li>Implemented IaC with Terraform and AWS CloudFormation.</li>
-          <li>Set up monitoring, alerting, and logging for proactive issue detection; designed DR and backup strategies.</li>
-        </ul>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- ─── CLIENTS ─── -->
-<section id="clients" class="section shell" data-screen-label="05 Clients">
-  <div class="section-head">
-    <div class="label">Selected clients</div>
-    <h2>A few names I&rsquo;ve <em>built and operated</em> for.</h2>
-  </div>
-
-  <div class="clients-grid">
-    <div class="label">Engagements</div>
-    <div class="client-cards">
-
-      <article class="client-card">
-        <div class="top">
-          <span><span class="dot"></span>&nbsp; Client</span>
-          <span>Industrial software</span>
-        </div>
-        <h3>Siemens</h3>
-        <div class="sep"></div>
-        <p class="desc">
-          Led the migration of on-premise file infrastructure to
-          Microsoft Azure &mdash; planning storage tiers, networking,
-          identity, and cut-over so day-to-day file workflows kept
-          running while the estate moved cloud-native.
-        </p>
-        <div class="stack">
-          <span class="chip">Azure</span>
-          <span class="chip">Terraform</span>
-          <span class="chip">Azure Files</span>
-          <span class="chip">Networking</span>
-          <span class="chip">IAM</span>
-        </div>
-        <div class="footer">
-          <span class="via">via CloudAstro · 2022–2025</span>
-          <span class="arrow">↗</span>
-        </div>
-      </article>
-
-      <article class="client-card">
-        <div class="top">
-          <span><span class="dot"></span>&nbsp; Client</span>
-          <span>Cybersecurity / HSM</span>
-        </div>
-        <h3>Utimaco</h3>
-        <div class="sep"></div>
-        <p class="desc">
-          Designed and delivered an Azure-based cloud solution &mdash;
-          IaC-defined environments, container workloads, and the
-          observability + security posture expected of a hardware
-          security vendor.
-        </p>
-        <div class="stack">
-          <span class="chip">Azure</span>
-          <span class="chip">Terraform</span>
-          <span class="chip">AKS</span>
-          <span class="chip">Helm</span>
-          <span class="chip">Vault</span>
-          <span class="chip">Monitoring</span>
-        </div>
-        <div class="footer">
-          <span class="via">via CloudAstro · 2022–2025</span>
-          <span class="arrow">↗</span>
-        </div>
-      </article>
-
-      <article class="client-card">
-        <div class="top">
-          <span><span class="dot"></span>&nbsp; Client</span>
-          <span>Cloud object storage</span>
-        </div>
-        <h3>Wasabi</h3>
-        <div class="sector">Hot Cloud Storage</div>
-        <div class="sep"></div>
-        <p class="desc">
-          Built and maintained the GCP infrastructure behind their
-          hot-storage platform &mdash; Kubernetes clusters, Helm-packaged
-          releases, CI/CD pipelines, and the monitoring stack that kept
-          it reliable.
-        </p>
-        <div class="stack">
-          <span class="chip">GCP</span>
-          <span class="chip">Kubernetes</span>
-          <span class="chip">Helm</span>
-          <span class="chip">GitLab CI/CD</span>
-          <span class="chip">Prometheus</span>
-          <span class="chip">Grafana</span>
-        </div>
-        <div class="footer">
-          <span class="via">via UCXTECH · 2020–2021</span>
-          <span class="arrow">↗</span>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ─── CERTIFICATIONS & EDUCATION ─── -->
-<section id="certs" class="section shell" data-screen-label="05 Credentials">
-  <div class="section-head">
-    <div class="label">Credentials</div>
-    <h2>Certifications kept current, <em>education completed in Prishtina.</em></h2>
-  </div>
-
-  <div class="cert-grid">
-    <div class="label">Certified by</div>
+  <header class="intro">
+    <img class="photo" src="photo.jpg" alt="Rinor Hasani" width="128" height="128">
     <div>
-      <div class="cert-cards">
-        <article class="cert-card">
-          <div class="badge">TF</div>
-          <h3>HashiCorp Certified<br/>Terraform Associate (003)</h3>
-          <div class="meta">
-            <span>Issuer · <span class="v">HashiCorp</span></span>
-            <span>Status · <span class="v">Active</span></span>
-          </div>
-        </article>
-        <article class="cert-card">
-          <div class="badge">AZ</div>
-          <h3>Microsoft Certified<br/>Azure Administrator (AZ-104)</h3>
-          <div class="meta">
-            <span>Issuer · <span class="v">Microsoft</span></span>
-            <span>Status · <span class="v">Active</span></span>
-          </div>
-        </article>
-      </div>
-
-      <div class="edu-row">
-        <span class="lbl">Education ·</span>
-        <span class="deg">B.S. Computer Science — Universum College, Prishtina</span>
-        <span class="yr">2017 — 2020</span>
+      <h1>Rinor Hasani</h1>
+      <p class="role">Senior Cloud &amp; DevOps Engineer</p>
+      <p class="meta">Gjilan, Kosovo (CET) · Open to remote roles</p>
+      <div class="links">
+        <a href="mailto:rinorhasanii07@gmail.com">rinorhasanii07@gmail.com</a>
+        <a href="https://www.linkedin.com/in/rinor-hasani-825706144/">LinkedIn</a>
+        <a href="https://github.com/rinorhasani">GitHub</a>
+        <a class="btn" href="Rinor_Hasani_CV.pdf" download>Download CV</a>
       </div>
     </div>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I'm a cloud and DevOps engineer from Gjilan, Kosovo. I started as a junior DevOps engineer in 2017 and have been working on production cloud infrastructure ever since.</p>
+    <p>Most of my work is on Azure and AWS. I write infrastructure in Terraform, delivered through Spacelift and Concourse, run workloads on Kubernetes (mostly AKS), and set up the pipelines and monitoring around them. At Prime Holding I built and ran a Kubeflow platform on GPU-backed AKS clusters, giving data scientists a self-service environment for training models.</p>
+    <p>Today I work at ISA Consulting Group on Reveal's AWS infrastructure, including on-call and incident response.</p>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <article class="job">
+      <div class="when"><span>Aug 2025 – Present</span><span>Prishtina, Kosovo</span></div>
+      <div>
+        <h3>Senior Cloud &amp; DevOps Engineer</h3>
+        <div class="company"><a href="https://www.isaconsulting.com/">ISA Consulting Group</a></div>
+        <ul>
+          <li>Manage large-scale AWS infrastructure for Reveal (eDiscovery / legal tech) across staging, production and Canada environments, migrating workloads from EC2/ECS to Kubernetes.</li>
+          <li>Working on the migration of critical infrastructure from on-premises data centers to Azure and AWS, modernizing legacy systems and improving scalability, reliability and cost-efficiency.</li>
+          <li>Use Terraform with Spacelift for infrastructure as code and Packer for image building.</li>
+          <li>Automate configuration management with Ansible.</li>
+          <li>Build and maintain CI/CD pipelines using Concourse CI and GitHub Actions.</li>
+          <li>Monitor system performance and security using Datadog.</li>
+          <li>Lead on-call and incident response: root-cause failures across pipeline, network, IAM and application layers and write postmortems.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when"><span>Sep 2022 – Aug 2025</span><span>Prishtina, Kosovo</span></div>
+      <div>
+        <h3>Senior Cloud &amp; DevOps Engineer</h3>
+        <div class="company">CloudAstro</div>
+        <ul>
+          <li>Led the migration of Siemens' on-premises file infrastructure to Azure.</li>
+          <li>Designed and delivered an Azure-based cloud solution for Utimaco (cybersecurity / HSM).</li>
+          <li>Maintained cloud infrastructure with Terraform under version-controlled change management in GitLab, including Azure environments.</li>
+          <li>Operated containerised workloads on Kubernetes with Helm-packaged releases, tuning deployments for reliability and cost.</li>
+          <li>Designed GitLab CI/CD pipelines for multiple application teams, automating build, test and release; used GitHub Actions on selected projects.</li>
+          <li>Supported security audits and wrote the runbooks and standards used for engineer onboarding.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when"><span>Jul 2024 – Apr 2025</span><span>Prishtina, Kosovo</span></div>
+      <div>
+        <h3>Cloud &amp; DevOps Engineer</h3>
+        <div class="company">Prime Holding (part of Wiser)</div>
+        <ul>
+          <li>Built the Azure foundation for an AI/ML platform with Terraform: VNets, storage, compute, and AKS clusters with dedicated GPU node pools.</li>
+          <li>Deployed and operated Kubeflow on AKS (Pipelines, Jupyter Notebooks, Katib hyperparameter tuning), giving data scientists a self-service training environment.</li>
+          <li>Integrated the NVIDIA GPU Operator with AKS to automate driver lifecycle and GPU scheduling, improving GPU utilisation for training jobs.</li>
+          <li>Automated model training, evaluation and deployment with Kubeflow Pipelines triggered from GitLab CI/CD.</li>
+          <li>Instrumented the platform with Azure Monitor, Prometheus and Grafana, including GPU-level dashboards used for cost and capacity decisions.</li>
+          <li>Designed PostgreSQL backends for ML metadata and feature storage; trained the team on Terraform and Kubeflow.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when"><span>Sep 2021 – Sep 2022</span><span>Zürich, Switzerland (Remote)</span></div>
+      <div>
+        <h3>Cloud &amp; DevOps Engineer</h3>
+        <div class="company"><a href="https://systemorph.com/">Systemorph</a></div>
+        <ul>
+          <li>Managed Azure Kubernetes Service (AKS) for microservices-based architectures, including Helm chart packaging, release management and cluster version upgrades.</li>
+          <li>Designed Azure cloud infrastructure (VNets, storage, VMs, Azure AD) as code with Bicep and Terraform.</li>
+          <li>Ensured secure and scalable access to services across projects using Azure API Management.</li>
+          <li>Established CI/CD environments with Azure DevOps YAML pipelines to speed up the build and release of applications and infrastructure.</li>
+          <li>Standardised environment provisioning across teams with reusable ARM, Terraform and Ansible templates.</li>
+          <li>Set up monitoring and centralised logging with Elastic Cloud (Elastic Stack) and applied security controls to AKS and CI/CD pipelines.</li>
+          <li>Set up and designed Azure AD B2C and custom policies.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when"><span>Jan 2020 – Aug 2021</span><span>Prishtina, Kosovo</span></div>
+      <div>
+        <h3>DevOps Engineer</h3>
+        <div class="company"><a href="https://ucxtech.com/">UCXTECH</a></div>
+        <ul>
+          <li>Built and maintained GCP infrastructure for Wasabi's hot cloud storage platform.</li>
+          <li>Managed workloads in Kubernetes (GCP and AWS).</li>
+          <li>Managed cloud infrastructure on AWS, GCP and DigitalOcean.</li>
+          <li>Set up service mesh with Consul.</li>
+          <li>Maintained, structured and helped define DevOps processes.</li>
+          <li>Automated tasks with Shell and Python scripts.</li>
+          <li>Implemented monitoring, logging and alerting with Prometheus and Grafana.</li>
+          <li>Used Terraform to automate the provisioning of infrastructure.</li>
+          <li>Implemented full CI/CD pipelines using CircleCI.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when"><span>Jan 2017 – Jan 2020</span><span>Prishtina, Kosovo</span></div>
+      <div>
+        <h3>Junior DevOps Engineer</h3>
+        <div class="company">Vision Agency</div>
+        <ul>
+          <li>Worked on AWS for one year, supporting the team in building infrastructure with EC2, S3, RDS, VPC and IAM.</li>
+          <li>Containerised applications with Docker for consistent deployments.</li>
+          <li>Set up and maintained CI/CD workflows with GitHub Actions for build and deployment.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="clients">
+    <h2>Clients</h2>
+    <div class="clients">
+      <div class="client">
+        <h3>Reveal</h3>
+        <div class="sub">eDiscovery / legal tech · via ISA Consulting Group · 2025&nbsp;–&nbsp;present</div>
+        <p>AWS infrastructure across staging, production and Canada, the move from EC2/ECS to Kubernetes, and on-call.</p>
+      </div>
+      <div class="client">
+        <h3>Siemens</h3>
+        <div class="sub">Industrial software · via CloudAstro</div>
+        <p>Led the migration of on-premises file infrastructure to Azure.</p>
+      </div>
+      <div class="client">
+        <h3>Utimaco</h3>
+        <div class="sub">Cybersecurity / HSM · via CloudAstro</div>
+        <p>Designed and delivered an Azure-based cloud solution.</p>
+      </div>
+      <div class="client">
+        <h3>Wasabi</h3>
+        <div class="sub">Hot cloud storage · via UCXTECH · 2020&nbsp;–&nbsp;2021</div>
+        <p>Built and maintained the GCP infrastructure behind the storage platform.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Cloud</dt><dd>Azure, AWS, GCP, DigitalOcean</dd>
+      <dt>Azure</dt><dd>AKS, Entra ID / Azure AD, VNets, VMs, Storage Accounts, RBAC, Azure Monitor, API Management</dd>
+      <dt>Infrastructure</dt><dd>Terraform, Spacelift, Bicep, ARM Templates, Ansible, Packer</dd>
+      <dt>Containers</dt><dd>Docker, Kubernetes, Helm, Consul, Kubeflow, NVIDIA GPU Operator</dd>
+      <dt>CI/CD</dt><dd>Concourse CI, GitHub Actions, GitLab CI/CD, Azure DevOps, CircleCI</dd>
+      <dt>Observability</dt><dd>Datadog, Prometheus, Grafana, Elastic Stack, Azure Monitor</dd>
+      <dt>Data &amp; scripting</dt><dd>PostgreSQL, Python, Bash, PowerShell</dd>
+      <dt>Other</dt><dd>Claude Code</dd>
+    </dl>
+  </section>
+
+  <div class="two">
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <ul class="plain">
+        <li>Azure Administrator Associate (AZ-104)<span class="sub">Microsoft</span></li>
+        <li>Azure Data Scientist Associate (DP-100)<span class="sub">Microsoft</span></li>
+        <li>Terraform Associate (003)<span class="sub">HashiCorp</span></li>
+      </ul>
+    </section>
+    <section id="education">
+      <h2>Education</h2>
+      <ul class="plain">
+        <li>B.S. Computer Science<span class="sub">Universum College, Prishtina · 2017 – 2020</span></li>
+      </ul>
+      <h2 style="margin-top:34px">Languages</h2>
+      <ul class="plain">
+        <li>Albanian<span class="sub">Native</span></li>
+        <li>English<span class="sub">Professional</span></li>
+      </ul>
+    </section>
   </div>
-</section>
 
-<!-- ─── CONTACT ─── -->
-<section id="contact" class="contact-wrap shell" data-screen-label="06 Contact">
-  <h2 class="contact-head">
-    Hiring for a platform, SRE, or cloud role? <em>Let&rsquo;s talk.<span class="arrow">↗</span></em>
-  </h2>
-
-  <div class="contact-grid">
-    <div class="contact-cell">
-      <span class="k">Email</span>
-      <span class="v"><a href="/cdn-cgi/l/email-protection#17657e7978657f766476797e7e272057707a767e7b3974787a"><span class="__cf_email__" data-cfemail="bcced5d2d3ced4ddcfddd2d5d58c8bfcdbd1ddd5d092dfd3d1">[email&#160;protected]</span></a></span>
+  <footer>
+    <span>Rinor Hasani · Gjilan, Kosovo</span>
+    <div class="links">
+      <a href="mailto:rinorhasanii07@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/rinor-hasani-825706144/">LinkedIn</a>
+      <a href="https://github.com/rinorhasani">GitHub</a>
+      <a href="Rinor_Hasani_CV.pdf" download>CV (PDF)</a>
     </div>
-    <div class="contact-cell">
-      <span class="k">Phone</span>
-      <span class="v"><a href="tel:+38344857844">+383 44 857 844</a></span>
-    </div>
-    <div class="contact-cell">
-      <span class="k">Location</span>
-      <span class="v">Gjilan, Kosovo</span>
-    </div>
-  </div>
+  </footer>
 
-  <div class="foot">
-    <div class="marquee">
-      <span>Open to remote</span>
-      <span>EU / NA hours</span>
-      <span>Albanian · English</span>
-    </div>
-    <div>© 2026 · Rinor Hasani</div>
-  </div>
-</section>
-
-<!-- ─── React (Tweaks panel only) ─── -->
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<script type="text/babel" src="tweaks-panel.jsx"></script>
-
-<!-- ─── Hero 3D wireframe globe (canvas) ─── -->
-<script>
-(function() {
-  const canvas = document.getElementById('hero-globe');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-
-  // hex -> {r,g,b}
-  function hexToRgb(h) {
-    h = (h || '#a78bfa').trim();
-    if (h.startsWith('#')) h = h.slice(1);
-    if (h.length === 3) h = h.split('').map(c => c+c).join('');
-    const n = parseInt(h, 16);
-    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
-  }
-  function currentAccent() {
-    const v = getComputedStyle(document.documentElement).getPropertyValue('--accent');
-    return hexToRgb(v || '#a78bfa');
-  }
-  function currentText() {
-    const v = getComputedStyle(document.documentElement).getPropertyValue('--text-dim');
-    return hexToRgb(v || '#b9bcc3');
-  }
-
-  let size = 0, dpr = 1;
-  function resize() {
-    const rect = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    size = Math.max(rect.width, rect.height);
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  const R = 200;            // sphere radius in canvas units
-  const fov = 700;          // perspective focal length
-
-  // Build wireframe paths (latitude rings + longitude meridians)
-  const wirePaths = [];
-  for (let lat = -75; lat <= 75; lat += 15) {
-    const ring = [];
-    for (let lng = 0; lng <= 360; lng += 4) {
-      const phi = (lat * Math.PI) / 180;
-      const th  = (lng * Math.PI) / 180;
-      ring.push([
-        R * Math.cos(phi) * Math.cos(th),
-        R * Math.sin(phi),
-        R * Math.cos(phi) * Math.sin(th),
-      ]);
-    }
-    wirePaths.push(ring);
-  }
-  for (let lng = 0; lng < 360; lng += 22.5) {
-    const meridian = [];
-    for (let lat = -90; lat <= 90; lat += 4) {
-      const phi = (lat * Math.PI) / 180;
-      const th  = (lng * Math.PI) / 180;
-      meridian.push([
-        R * Math.cos(phi) * Math.cos(th),
-        R * Math.sin(phi),
-        R * Math.cos(phi) * Math.sin(th),
-      ]);
-    }
-    wirePaths.push(meridian);
-  }
-
-  // Node dots distributed on the sphere (Fibonacci-style)
-  const NODES = 28;
-  const nodes = [];
-  for (let i = 0; i < NODES; i++) {
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    const yU = 1 - (i / (NODES - 1)) * 2;
-    const rad = Math.sqrt(1 - yU * yU);
-    const th = golden * i;
-    nodes.push({
-      p: [Math.cos(th) * rad * R, yU * R, Math.sin(th) * rad * R],
-      phase: Math.random() * Math.PI * 2,
-      speed: 0.6 + Math.random() * 1.4,
-    });
-  }
-
-  // Connections — each node to its nearest neighbour, deduped
-  const connections = [];
-  for (let i = 0; i < nodes.length; i++) {
-    let best = -1, bestD = Infinity;
-    for (let j = 0; j < nodes.length; j++) {
-      if (i === j) continue;
-      const a = nodes[i].p, b = nodes[j].p;
-      const d = (a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2;
-      if (d < bestD) { bestD = d; best = j; }
-    }
-    const key = i < best ? `${i}-${best}` : `${best}-${i}`;
-    if (!connections.find(c => c.key === key)) {
-      connections.push({ a: i, b: best, key, phase: Math.random() * Math.PI * 2 });
-    }
-  }
-
-  function rotate(p, t) {
-    const cy = Math.cos(t), sy = Math.sin(t);
-    const cx = Math.cos(t * 0.18 + 0.4), sx = Math.sin(t * 0.18 + 0.4);
-    // Y rotation
-    let x = p[0] * cy - p[2] * sy;
-    let z = p[0] * sy + p[2] * cy;
-    let y = p[1];
-    // X rotation
-    const y2 = y * cx - z * sx;
-    const z2 = y * sx + z * cx;
-    return [x, y2, z2];
-  }
-  function project(p, cx, cy) {
-    const scale = fov / (fov + p[2]);
-    return { x: p[0] * scale + cx, y: p[1] * scale + cy, s: scale, z: p[2] };
-  }
-
-  let t0 = performance.now();
-  let running = true;
-  // Pause when offscreen for perf
-  const io = new IntersectionObserver(entries => {
-    running = entries[0].isIntersecting;
-    if (running) { t0 = performance.now() - elapsed * 1000; loop(); }
-  }, { threshold: 0 });
-  io.observe(canvas);
-
-  let elapsed = 0;
-  function loop() {
-    if (!running) return;
-    const now = performance.now();
-    elapsed = (now - t0) / 1000;
-    const t = elapsed * 0.18; // rotation speed
-
-    const W = canvas.width / dpr, H = canvas.height / dpr;
-    const cx = W / 2, cy = H / 2;
-    ctx.clearRect(0, 0, W, H);
-
-    const accent = currentAccent();
-    const tDim   = currentText();
-
-    // Wireframe
-    ctx.lineWidth = 1;
-    for (const path of wirePaths) {
-      ctx.beginPath();
-      let lastZ = 0;
-      for (let i = 0; i < path.length; i++) {
-        const r = rotate(path[i], t);
-        const pr = project(r, cx, cy);
-        if (i === 0) ctx.moveTo(pr.x, pr.y);
-        else ctx.lineTo(pr.x, pr.y);
-        lastZ = r[2];
-      }
-      // average z to fade backside
-      const midR = rotate(path[(path.length/2)|0], t);
-      const front = midR[2] < 0 ? 1 : 0.18;
-      ctx.strokeStyle = `rgba(${tDim.r}, ${tDim.g}, ${tDim.b}, ${0.10 * front + 0.04})`;
-      ctx.stroke();
-    }
-
-    // Connections — pulsed accent lines
-    for (const c of connections) {
-      const a = rotate(nodes[c.a].p, t);
-      const b = rotate(nodes[c.b].p, t);
-      const pa = project(a, cx, cy);
-      const pb = project(b, cx, cy);
-      const front = (a[2] + b[2]) / 2 < 0 ? 1 : 0.15;
-      const pulse = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(elapsed * 1.4 + c.phase));
-      ctx.beginPath();
-      ctx.moveTo(pa.x, pa.y);
-      ctx.lineTo(pb.x, pb.y);
-      ctx.strokeStyle = `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${0.22 * front * pulse})`;
-      ctx.lineWidth = 0.9;
-      ctx.stroke();
-    }
-
-    // Nodes (sort by z so closer ones draw on top)
-    const drawn = nodes.map(n => {
-      const r = rotate(n.p, t);
-      const pr = project(r, cx, cy);
-      return { ...pr, phase: n.phase, speed: n.speed };
-    }).sort((a, b) => b.z - a.z);
-
-    for (const n of drawn) {
-      const front = n.z < 0 ? 1 : 0.32;
-      const pulse = 0.7 + 0.3 * Math.sin(elapsed * n.speed + n.phase);
-      const rad = (1.6 + n.s * 2) * pulse;
-      // glow
-      const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, rad * 5);
-      g.addColorStop(0, `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${0.35 * front})`);
-      g.addColorStop(1, `rgba(${accent.r}, ${accent.g}, ${accent.b}, 0)`);
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, rad * 5, 0, Math.PI * 2);
-      ctx.fill();
-      // core
-      ctx.fillStyle = `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${0.85 * front + 0.1})`;
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, rad, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    requestAnimationFrame(loop);
-  }
-  loop();
-
-  // Re-read accent if user changes the tweak
-  const obs = new MutationObserver(() => { /* CSS vars are read each frame; nothing to do */ });
-  obs.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
-})();
-</script>
-
-<!-- Plain JS for collapse/expand of experience items -->
-<script>
-document.querySelectorAll('.exp-toggle').forEach(btn => {
-  btn.addEventListener('click', e => {
-    const item = btn.closest('.exp-item');
-    item.classList.toggle('open');
-  });
-});
-document.querySelectorAll('.exp-role').forEach(role => {
-  role.style.cursor = 'pointer';
-  role.addEventListener('click', () => role.closest('.exp-item').classList.toggle('open'));
-});
-</script>
-
-<div id="tweaks-root"></div>
-
-<script type="text/babel">
-const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "accent": "#a78bfa",
-  "theme": "graphite",
-  "displayFont": "Bricolage Grotesque"
-}/*EDITMODE-END*/;
-
-const THEMES = {
-  ink: {
-    "--bg": "#0a0a0b",
-    "--surface": "#111114",
-    "--surface-2": "#16171c",
-    "--border": "#1f2026",
-    "--border-bright": "#2c2d34",
-    "--text": "#ededeb",
-    "--text-dim": "#b8b6b1",
-    "--muted": "#71717a",
-    "--accent-ink": "#0a0a0b"
-  },
-  graphite: {
-    "--bg": "#16181d",
-    "--surface": "#1c1f25",
-    "--surface-2": "#23262e",
-    "--border": "#2a2e36",
-    "--border-bright": "#3a3f49",
-    "--text": "#ecedef",
-    "--text-dim": "#b9bcc3",
-    "--muted": "#7b8090",
-    "--accent-ink": "#16181d"
-  },
-  paper: {
-    "--bg": "#f4f1ea",
-    "--surface": "#ebe6dc",
-    "--surface-2": "#e2dccf",
-    "--border": "#d6cfbe",
-    "--border-bright": "#bab094",
-    "--text": "#1a1a18",
-    "--text-dim": "#4d4a42",
-    "--muted": "#8a8470",
-    "--accent-ink": "#1a1a18"
-  }
-};
-
-const FONTS = {
-  "Bricolage Grotesque": '"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif',
-  "Geist": '"Geist", ui-sans-serif, system-ui, sans-serif',
-  "Instrument Serif": '"Instrument Serif", "Times New Roman", serif'
-};
-
-function applyTweaks(t) {
-  const root = document.documentElement;
-  const theme = THEMES[t.theme] || THEMES.ink;
-  Object.entries(theme).forEach(([k, v]) => root.style.setProperty(k, v));
-  root.style.setProperty("--accent", t.accent);
-  root.style.setProperty("--serif", FONTS[t.displayFont] || FONTS["Instrument Serif"]);
-}
-
-function App() {
-  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
-  React.useEffect(() => { applyTweaks(t); }, [t]);
-  return (
-    <TweaksPanel>
-      <TweakSection label="Accent" />
-      <TweakColor
-        label="Color"
-        value={t.accent}
-        options={["#c3ff3a", "#ffb547", "#5cd6e8", "#ff6b48", "#a78bfa", "#e5e5e5"]}
-        onChange={(v) => setTweak("accent", v)}
-      />
-      <TweakSection label="Theme" />
-      <TweakRadio
-        label="Surface"
-        value={t.theme}
-        options={["ink", "graphite", "paper"]}
-        onChange={(v) => setTweak("theme", v)}
-      />
-      <TweakSection label="Display font" />
-      <TweakSelect
-        label="Headlines"
-        value={t.displayFont}
-        options={["Bricolage Grotesque", "Geist", "Instrument Serif"]}
-        onChange={(v) => setTweak("displayFont", v)}
-      />
-    </TweaksPanel>
-  );
-}
-
-ReactDOM.createRoot(document.getElementById("tweaks-root")).render(<App />);
-</script>
-
+</main>
 </body>
 </html>
